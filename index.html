@@ -989,11 +989,14 @@
     $("cancelModalBtn").addEventListener("click", closeQuestionModal);
 
     // Add / Edit Submit
+ // ==================== SAVE (ADD / EDIT) ====================
     $("questionForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const id = $("editQuestionId").value;
+      const id = $("editQuestionId").value.trim();
       const lessonKey = $("formLessonKey").value;
-      const meta = LESSON_MAP[lessonKey];
+      const meta = (typeof LESSON_MAP !== "undefined" && LESSON_MAP[lessonKey]) || { unit: "", lesson: "" };
+      const existing = id ? questions.find((q) => q.id === id) : null;
+
       const payload = {
         lessonKey,
         unit: meta.unit,
@@ -1005,15 +1008,16 @@
           $("formOpt2").value.trim(),
           $("formOpt3").value.trim()
         ],
-        correctIndex: Number($("formCorrectIndex").value)
+        correctIndex: Number($("formCorrectIndex").value),
+        createdAt: (existing && existing.createdAt) || Date.now()
       };
 
       try {
-        if (useFirestore && questionsColRef && auth?.currentUser) {
-          if (id && !id.startsWith("seed_")) {
-            await updateDoc(doc(questionsColRef, id), payload);
+        if (useFirestore && questionsColRef) {
+          if (id && !id.startsWith("local_")) {
+            await questionsColRef.doc(id).set(payload, { merge: true });
           } else {
-            await addDoc(questionsColRef, { ...payload, createdAt: Date.now() });
+            await questionsColRef.add(payload);
           }
           showToast("تم حفظ التغيير ومزامنته أونلاين بنجاح");
         } else {
@@ -1021,7 +1025,7 @@
             const idx = questions.findIndex((q) => q.id === id);
             if (idx !== -1) questions[idx] = { ...questions[idx], ...payload };
           } else {
-            questions.push({ id: `local_${Date.now()}`, ...payload, createdAt: Date.now() });
+            questions.push({ id: `local_${Date.now()}`, ...payload });
           }
           renderAll();
           showToast("تم حفظ السؤال بنجاح (وضع محلي)");
@@ -1033,12 +1037,7 @@
       }
     });
 
-    // Delete handlers
-    $("cancelDeleteBtn").addEventListener("click", () => {
-      pendingDeleteId = null;
-      $("deleteModal").classList.add("hidden");
-    });
-
+    // ==================== DELETE ====================
     $("confirmDeleteBtn").addEventListener("click", async () => {
       if (!pendingDeleteId) return;
       const id = pendingDeleteId;
@@ -1046,8 +1045,9 @@
       $("deleteModal").classList.add("hidden");
 
       try {
-        if (useFirestore && questionsColRef && auth?.currentUser && !id.startsWith("seed_")) {
-          await deleteDoc(doc(questionsColRef, id));
+        if (useFirestore && questionsColRef && !id.startsWith("local_")) {
+          await questionsColRef.doc(id).delete();
+          delete studentAnswers[id];
           showToast("تم حذف السؤال ومزامنة القاعدة أونلاين");
         } else {
           questions = questions.filter((q) => q.id !== id);
@@ -1060,6 +1060,14 @@
         showToast("حدث خطأ أثناء الحذف.", "error");
       }
     });
+
+    // Delete handlers
+    $("cancelDeleteBtn").addEventListener("click", () => {
+      pendingDeleteId = null;
+      $("deleteModal").classList.add("hidden");
+    });
+
+    
 
     // Export JSON
     $("exportJsonBtn").addEventListener("click", () => {
