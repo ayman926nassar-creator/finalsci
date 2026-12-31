@@ -678,13 +678,6 @@
       }
     }
     
-    catch (err) {
-        console.warn("Running in local mode:", err);
-        useFirestore = false;
-        setSyncBadge(false, "وضع محلي احتياطي");
-        renderAll();
-      }
-    }
 
     // ==================== STUDENT RENDERING ====================
     function getFilteredStudentQuestions() {
