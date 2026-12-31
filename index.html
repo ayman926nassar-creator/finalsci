@@ -581,60 +581,104 @@
     }
 
     // ==================== FIREBASE INIT (WITH SEAMLESS FALLBACK) ====================
+    // ==================== FIREBASE COMPAT CONFIG (tawjihiscience) ====================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDGgfDlA6sTsAxoYIYQ0ilL2OLG6K2a0kE",
+      authDomain: "tawjihiscience.firebaseapp.com",
+      projectId: "tawjihiscience",
+      storageBucket: "tawjihiscience.firebasestorage.app",
+      messagingSenderId: "110631928066",
+      appId: "1:110631928066:web:00ce79d967d61e6c89821b"
+    };
+
+    let questionsColRef = null;
+    let seededOnce = false;
+
+    async function seedQuestionsIfEmpty() {
+      if (seededOnce || !db || !questionsColRef || typeof INITIAL_QUESTIONS === "undefined" || !Array.isArray(INITIAL_QUESTIONS) || !INITIAL_QUESTIONS.length) {
+        return;
+      }
+      seededOnce = true;
+
+      try {
+        const snap = await questionsColRef.limit(1).get();
+        if (!snap.empty) return;
+
+        setSyncBadge(true, "جاري تهيئة البنك...");
+        const chunkSize = 400;
+        for (let i = 0; i < INITIAL_QUESTIONS.length; i += chunkSize) {
+          const batch = db.batch();
+          const slice = INITIAL_QUESTIONS.slice(i, i + chunkSize);
+          slice.forEach((q, offset) => {
+            const num = i + offset + 1;
+            const docId = "q_" + String(num).padStart(3, "0");
+            const meta = (typeof LESSON_MAP !== "undefined" && LESSON_MAP[q.lessonKey]) || {};
+            batch.set(
+              questionsColRef.doc(docId),
+              {
+                ...q,
+                unit: q.unit || meta.unit || "",
+                lesson: q.lesson || meta.lesson || "",
+                createdAt: q.createdAt || (Date.now() + num)
+              },
+              { merge: true }
+            );
+          });
+          await batch.commit();
+        }
+      } catch (err) {
+        console.error("Seed error:", err);
+      }
+    }
+
     async function initFirebase() {
       try {
-        if (typeof __firebase_config === "undefined" || !__firebase_config) {
-          setSyncBadge(false, "وضع محلي (جاهز للربط)");
-          renderAll();
-          return;
+        if (typeof firebase === "undefined") {
+          throw new Error("Firebase Compat SDK not loaded");
         }
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
-        const app = initializeApp(firebaseConfig);
-        db = getFirestore(app);
-        auth = getAuth(app);
-
-        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
+        if (!firebase.apps.length) {
+          firebase.initializeApp(FIREBASE_CONFIG);
         }
 
-        if (!auth.currentUser) throw new Error("Authentication unavailable");
-
-        questionsColRef = collection(db, "artifacts", appId, "public", "data", "it12_questions_v2");
+        db = firebase.firestore();
+        questionsColRef = db.collection("questions");
         useFirestore = true;
+        setSyncBadge(true, "جاري الاتصال...");
 
-        const snap = await getDocs(questionsColRef);
-        if (snap.empty) {
-          setSyncBadge(true, "جاري تهيئة البنك...");
-          for (const q of INITIAL_QUESTIONS) {
-            await addDoc(questionsColRef, q);
-          }
-        }
+        await seedQuestionsIfEmpty();
 
-        onSnapshot(
-          questionsColRef,
+        questionsColRef.onSnapshot(
           (snapshot) => {
+            if (snapshot.empty) {
+              seedQuestionsIfEmpty();
+              return;
+            }
             const loaded = [];
             snapshot.forEach((docSnap) => {
               loaded.push({ id: docSnap.id, ...docSnap.data() });
             });
             loaded.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-            if (loaded.length > 0) {
-              questions = loaded;
-            }
-            setSyncBadge(true, "مباشر أونلاين");
+            questions = loaded;
+            useFirestore = true;
+            setSyncBadge(true, `مباشر أونلاين (${questions.length})`);
             renderAll();
           },
           (err) => {
-            console.error("Firestore error:", err);
+            console.error("Firestore onSnapshot error:", err);
             useFirestore = false;
             setSyncBadge(false, "وضع محلي احتياطي");
             renderAll();
           }
         );
       } catch (err) {
+        console.warn("Running in local mode:", err);
+        useFirestore = false;
+        setSyncBadge(false, "وضع محلي احتياطي");
+        renderAll();
+      }
+    }
+    
+    catch (err) {
         console.warn("Running in local mode:", err);
         useFirestore = false;
         setSyncBadge(false, "وضع محلي احتياطي");
