@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>منصة تكنولوجيا المعلومات | توجيهي علمي</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Cairo -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -16,7 +14,6 @@
       background-color: #f8fafc;
       color: #0f172a;
     }
-    /* LTR inline badge styling for SQL, protocols, extensions, and English technical terms */
     .ltr-badge {
       direction: ltr;
       unicode-bidi: isolate;
@@ -38,7 +35,6 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    /* Smooth custom scrollbars */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
@@ -50,7 +46,6 @@
   <!-- ==================== TOP HEADER ==================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <!-- Brand -->
       <div class="flex items-center gap-3 text-center sm:text-right">
         <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-600 to-slate-700 text-white flex items-center justify-center shadow-md shrink-0">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -73,7 +68,6 @@
         </div>
       </div>
 
-      <!-- View Switcher -->
       <nav class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 w-full sm:w-auto">
         <button id="tabStudentBtn" type="button" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-bold transition-all bg-white text-indigo-700 shadow-sm">
           واجهة الطالب
@@ -88,10 +82,8 @@
   <!-- ==================== MAIN CONTENT ==================== -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
 
-    <!-- ==================== STUDENT VIEW ==================== -->
+    <!-- STUDENT VIEW -->
     <section id="studentView" class="space-y-6 fade-in">
-
-      <!-- Live Score & Progress Banner -->
       <div class="bg-gradient-to-l from-slate-800 via-indigo-900 to-indigo-700 rounded-2xl p-5 sm:p-6 text-white shadow-lg">
         <div class="flex flex-col md:flex-row items-center justify-between gap-4">
           <div class="text-center md:text-right">
@@ -116,7 +108,6 @@
             </button>
           </div>
         </div>
-        <!-- Progress Bar -->
         <div class="mt-4 pt-4 border-t border-white/15">
           <div class="flex items-center justify-between text-xs text-indigo-100 mb-1.5 font-semibold">
             <span id="progressLabel">نسبة التقدّم في الدرس المعروض</span>
@@ -128,7 +119,6 @@
         </div>
       </div>
 
-      <!-- Search & Lesson Filter Pills -->
       <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
           <div class="relative flex-1">
@@ -142,24 +132,18 @@
             المعروض: <span id="studentCountBadge" class="text-indigo-700 font-extrabold">0</span> سؤال
           </div>
         </div>
-
-        <!-- Exact Curriculum Order Pills -->
         <div id="studentFilterPills" class="flex flex-wrap gap-2"></div>
       </div>
 
-      <!-- Questions List -->
       <div id="studentQuestionsList" class="grid grid-cols-1 gap-4"></div>
 
-      <!-- Empty State -->
       <div id="studentEmptyState" class="hidden bg-white rounded-2xl p-10 border border-slate-200 text-center">
         <p class="text-slate-500 font-bold text-lg">لا توجد أسئلة مطابقة لبحثك أو اختيارك الحالي.</p>
       </div>
     </section>
 
-    <!-- ==================== TEACHER VIEW ==================== -->
+    <!-- TEACHER VIEW -->
     <section id="teacherView" class="hidden space-y-6 fade-in">
-
-      <!-- Login Card -->
       <div id="teacherLoginCard" class="max-w-md mx-auto bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-lg mt-6">
         <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4 border border-indigo-100">
           <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -168,7 +152,6 @@
         </div>
         <h2 class="text-xl font-extrabold text-center text-slate-900">تسجيل دخول المعلم</h2>
         <p class="text-sm text-slate-500 text-center mt-1 mb-6">أدخل كلمة المرور لإدارة بنك الأسئلة وتحديثه مباشرة</p>
-
         <form id="teacherLoginForm" class="space-y-4">
           <div>
             <label for="teacherPasswordInput" class="block text-sm font-bold text-slate-700 mb-1.5">كلمة المرور</label>
@@ -184,9 +167,7 @@
         </form>
       </div>
 
-      <!-- Teacher Dashboard -->
       <div id="teacherDashboard" class="hidden space-y-6">
-        <!-- Actions Header -->
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <h2 class="text-xl font-extrabold text-slate-900">لوحة تحكم المعلم</h2>
@@ -194,15 +175,9 @@
           </div>
           <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <button id="openAddModalBtn" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-              </svg>
               إضافة سؤال جديد
             </button>
             <button id="exportJsonBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm border border-slate-300 transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
-              </svg>
               تصدير JSON
             </button>
             <button id="teacherLogoutBtn" type="button" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm border border-rose-200 transition">
@@ -211,10 +186,8 @@
           </div>
         </div>
 
-        <!-- Stats Cards -->
         <div id="teacherStatsBar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5"></div>
 
-        <!-- Filter & Table -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="p-4 border-b border-slate-200 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between bg-slate-50/70">
             <select id="teacherLessonFilter" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:border-indigo-500 outline-none">
@@ -245,7 +218,6 @@
     </section>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
   <footer class="bg-white border-t border-slate-200 py-4 mt-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <span>منصة تكنولوجيا المعلومات | توجيهي علمي — إعداد م. أيمن حسن نصار</span>
@@ -253,16 +225,12 @@
     </div>
   </footer>
 
-  <!-- ==================== ADD / EDIT MODAL ==================== -->
+  <!-- ADD / EDIT MODAL -->
   <div id="questionModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 fade-in">
       <div class="sticky top-0 bg-white px-6 py-4 border-b border-slate-200 flex items-center justify-between">
         <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900">إضافة سؤال جديد</h3>
-        <button id="closeModalBtn" type="button" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+        <button id="closeModalBtn" type="button" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">✕</button>
       </div>
       <form id="questionForm" class="p-6 space-y-4">
         <input type="hidden" id="editQuestionId" />
@@ -275,112 +243,75 @@
             <option value="u4_l1">الوحدة الرابعة - الدرس الأول: طبقات الاتصال (نموذج OSI)</option>
           </select>
         </div>
-
         <div>
           <label class="block text-sm font-bold text-slate-700 mb-1">نص السؤال</label>
-          <textarea id="formText" rows="3" required placeholder="اكتب نص السؤال هنا..."
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm"></textarea>
+          <textarea id="formText" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm"></textarea>
         </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">الخيار (أ)</label>
-            <input id="formOpt0" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">الخيار (ب)</label>
-            <input id="formOpt1" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">الخيار (ج)</label>
-            <input id="formOpt2" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">الخيار (د)</label>
-            <input id="formOpt3" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-indigo-500 outline-none text-sm" />
-          </div>
+          <div><label class="block text-xs font-bold text-slate-600 mb-1">الخيار (أ)</label><input id="formOpt0" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+          <div><label class="block text-xs font-bold text-slate-600 mb-1">الخيار (ب)</label><input id="formOpt1" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+          <div><label class="block text-xs font-bold text-slate-600 mb-1">الخيار (ج)</label><input id="formOpt2" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+          <div><label class="block text-xs font-bold text-slate-600 mb-1">الخيار (د)</label><input id="formOpt3" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" /></div>
         </div>
-
         <div>
           <label class="block text-sm font-bold text-slate-700 mb-1">الإجابة الصحيحة</label>
-          <select id="formCorrectIndex" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-indigo-500 outline-none text-sm font-bold">
+          <select id="formCorrectIndex" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold">
             <option value="0">الخيار (أ)</option>
             <option value="1">الخيار (ب)</option>
             <option value="2">الخيار (ج)</option>
             <option value="3">الخيار (د)</option>
           </select>
         </div>
-
         <div class="pt-3 flex items-center justify-end gap-2 border-t border-slate-200">
-          <button id="cancelModalBtn" type="button" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
-            إلغاء
-          </button>
-          <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow">
-            حفظ السؤال
-          </button>
+          <button id="cancelModalBtn" type="button" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">إلغاء</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow">حفظ السؤال</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== DELETE CONFIRM MODAL ==================== -->
+  <!-- DELETE MODAL -->
   <div id="deleteModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl w-full max-w-sm p-6 shadow-2xl border border-slate-200 text-center fade-in">
-      <div class="w-12 h-12 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-3">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3m-7 0h8" />
-        </svg>
-      </div>
       <h3 class="text-lg font-extrabold text-slate-900">تأكيد حذف السؤال</h3>
-      <p class="text-sm text-slate-500 mt-1 mb-5">هل أنت متأكد من حذف هذا السؤال؟ سيتم تحديث القائمة فوراً.</p>
+      <p class="text-sm text-slate-500 mt-1 mb-5">هل أنت متأكد من حذف هذا السؤال؟</p>
       <div class="flex items-center justify-center gap-2">
-        <button id="cancelDeleteBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">إلغاء</button>
-        <button id="confirmDeleteBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">حذف نهائي</button>
+        <button id="cancelDeleteBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">إلغاء</button>
+        <button id="confirmDeleteBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white font-bold text-sm">حذف نهائي</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notifications Container -->
   <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- ==================== APP SCRIPT ==================== -->
- <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script>
+    // ==================== إعدادات مشروع Firebase الجديد ====================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyB90LjL2fAksuxHcICW7usW5O1KBdEOqC8",
+      authDomain: "itforscience-39d0c.firebaseapp.com",
+      projectId: "itforscience-39d0c",
+      storageBucket: "itforscience-39d0c.firebasestorage.app",
+      messagingSenderId: "531256494341",
+      appId: "1:531256494341:web:89ad3bbbe0a0fc2524cf6c"
+    };
 
-    // ==================== CURRICULUM METADATA (EXACT ORDER) ====================
+    const TEACHER_PASSWORD = "admin";
+    const STORAGE_KEY_ANSWERS = "finalsci_answers_v1";
+    const STORAGE_KEY_AUTH = "finalsci_teacher_auth_v1";
+
     const LESSONS = [
-      {
-        key: "u1_l1",
-        unit: "الوحدة الأولى: قواعد البيانات",
-        lesson: "الدرس الأول: قواعد البيانات وبرنامج أكسس",
-        shortLabel: "الوحدة 1 - الدرس 1: قواعد البيانات وأكسس"
-      },
-      {
-        key: "u1_l2",
-        unit: "الوحدة الأولى: قواعد البيانات",
-        lesson: "الدرس الثاني: الاستعلامات (SQL)",
-        shortLabel: "الوحدة 1 - الدرس 2: الاستعلامات (SQL)"
-      },
-      {
-        key: "u2_l1",
-        unit: "الوحدة الثانية: تطبيقات الهواتف الذكية",
-        lesson: "الدرس الأول: أنظمة تشغيل الهواتف الذكية",
-        shortLabel: "الوحدة 2 - الدرس 1: أنظمة تشغيل الهواتف"
-      },
-      {
-        key: "u4_l1",
-        unit: "الوحدة الرابعة: شبكات الاتصال",
-        lesson: "الدرس الأول: طبقات الاتصال (نموذج OSI)",
-        shortLabel: "الوحدة 4 - الدرس 1: طبقات الاتصال (OSI)"
-      }
+      { key: "u1_l1", unit: "الوحدة الأولى: قواعد البيانات", lesson: "الدرس الأول: قواعد البيانات وبرنامج أكسس", shortLabel: "الوحدة 1 - الدرس 1: قواعد البيانات وأكسس" },
+      { key: "u1_l2", unit: "الوحدة الأولى: قواعد البيانات", lesson: "الدرس الثاني: الاستعلامات (SQL)", shortLabel: "الوحدة 1 - الدرس 2: الاستعلامات (SQL)" },
+      { key: "u2_l1", unit: "الوحدة الثانية: تطبيقات الهواتف الذكية", lesson: "الدرس الأول: أنظمة تشغيل الهواتف الذكية", shortLabel: "الوحدة 2 - الدرس 1: أنظمة تشغيل الهواتف" },
+      { key: "u4_l1", unit: "الوحدة الرابعة: شبكات الاتصال", lesson: "الدرس الأول: طبقات الاتصال (نموذج OSI)", shortLabel: "الوحدة 4 - الدرس 1: طبقات الاتصال (OSI)" }
     ];
-
     const LESSON_MAP = Object.fromEntries(LESSONS.map((l) => [l.key, l]));
 
-    // ==================== COMPREHENSIVE QUESTION BANK ====================
     const INITIAL_QUESTIONS = [
-      // ===================== UNIT 1 - LESSON 1 (Databases & MS Access) =====================
+      // ===================== UNIT 1 - LESSON 1 (34) =====================
       { lessonKey: "u1_l1", text: "اللغة التي تتشارك فيها جميع برامج قواعد البيانات هي:", options: ["HTML", "SQL", "CSS", "XML"], correctIndex: 1 },
       { lessonKey: "u1_l1", text: "أيّ من برامج قواعد البيانات الآتية لا يتطلب ترخيصاً لاستعماله (مجاني ومفتوح المصدر)؟", options: ["أوراكل (Oracle)", "مايكروسوفت أكسس (Access)", "ماي إس كيو إل (MySQL)", "إس كيو إل سيرفر (SQL Server)"], correctIndex: 2 },
       { lessonKey: "u1_l1", text: "تُعدّ قاعدة البيانات في برنامج مايكروسوفت أكسس قاعدة بيانات:", options: ["هرمية", "علائقية", "شبكية", "نصية"], correctIndex: 1 },
@@ -416,7 +347,7 @@
       { lessonKey: "u1_l1", text: "من تبويب ... يمكن فتح نافذة «العلاقات» (Relationships) في برنامج أكسس:", options: ["الصفحة الرئيسية", "إنشاء", "أدوات قاعدة البيانات", "بيانات خارجية"], correctIndex: 2 },
       { lessonKey: "u1_l1", text: "عند تصميم جدول جديد، يُفضّل دائماً اختيار نوع البيانات الذي:", options: ["يضم أكبر عدد من الخصائص", "يستهلك المساحة التخزينية الأقل المناسبة للبيانات", "يقبل الحروف الإنجليزية فقط", "يمنع ربط الجدول بغيره"], correctIndex: 1 },
 
-      // ===================== UNIT 1 - LESSON 2 (SQL Queries) =====================
+      // ===================== UNIT 1 - LESSON 2 (17) =====================
       { lessonKey: "u1_l2", text: "أيّ من أقسام لغة SQL يُعدّ مسؤولاً عن إنشاء أو تعديل أو حذف قواعد البيانات والجداول؟", options: ["DCL", "DDL", "DML", "WHERE"], correctIndex: 1 },
       { lessonKey: "u1_l2", text: "أيّ من الأوامر الآتية ينتمي إلى فئة تعريف البيانات (DDL)؟", options: ["SELECT", "CREATE TABLE", "INSERT", "GRANT"], correctIndex: 1 },
       { lessonKey: "u1_l2", text: "يُستخدم الأمر ALTER TABLE في لغة SQL من أجل:", options: ["حذف بيانات من جدول", "تعديل بنية الجدول (إضافة أو تعديل حقل)", "إعطاء صلاحية لمستخدم", "استرجاع بيانات مرتبة"], correctIndex: 1 },
@@ -435,7 +366,7 @@
       { lessonKey: "u1_l2", text: "الأمر المستخدم لإضافة سجل جديد إلى جدول في لغة SQL هو:", options: ["UPDATE", "INSERT INTO", "SELECT", "ALTER TABLE"], correctIndex: 1 },
       { lessonKey: "u1_l2", text: "الاستعلام الصحيح لتحديث الراتب بزيادة 10% لمن تساوي أو تزيد أجورهم عن 2000 في جدول Employee هو:", options: ["UPDATE Employee SET salary = 0.1 * [salary] WHERE salary >= 2000;", "UPDATE Employee SET salary = 1.1 * [salary] WHERE salary >= 2000;", "UPDATE Employee SET salary = [salary] + 10 WHERE salary > 2000;", "SELECT Employee SET salary = 1.1 * [salary] WHERE salary >= 2000;"], correctIndex: 1 },
 
-      // ===================== UNIT 2 - LESSON 1 (Smartphones OS - 29 Questions) =====================
+      // ===================== UNIT 2 - LESSON 1 (30) =====================
       { lessonKey: "u2_l1", text: "يُعدّ نظام أندرويد نظام تشغيل للهواتف الذكية يتسم بأنه:", options: ["مغلق المصدر", "مفتوح المصدر", "خاص بأجهزة آبل فقط", "يعمل على الحواسيب المكتبية فقط"], correctIndex: 1 },
       { lessonKey: "u2_l1", text: "لماذا تُكتب الشفرة المصدرية لنظام أندرويد بلغة Java؟", options: ["لتقليل حجم المتجر", "لإتاحة التحكم في أداء الجهاز وإضافة ميزات جديدة والاستفادة من الطبقات البرمجية الدنيا", "لمنع تثبيت التطبيقات الخارجية", "لتعطيل التخزين السحابي"], correctIndex: 1 },
       { lessonKey: "u2_l1", text: "أيّ من الميزات الآتية تتيح التصوير بالكاميرا الأمامية والخلفية معاً بحيث تظهر صورة صغيرة للأمامية داخل الخلفية؟", options: ["التمرير الذكي", "التصوير المزدوج", "الإطار المتعدد", "الاتصال المباشر"], correctIndex: 1 },
@@ -467,7 +398,7 @@
       { lessonKey: "u2_l1", text: "الامتداد الصحيح للملف التنفيذي للتطبيقات الأصيلة في نظام iOS هو:", options: ["apk", "ipa", "xap", "exe"], correctIndex: 1 },
       { lessonKey: "u2_l1", text: "الامتداد الصحيح للملف التنفيذي للتطبيقات الأصيلة في نظام ويندوز فون هو:", options: ["apk", "ipa", "xap", "exe"], correctIndex: 2 },
 
-      // ===================== UNIT 4 - LESSON 1 (Networking - OSI Model - 35 Questions) =====================
+      // ===================== UNIT 4 - LESSON 1 (35) =====================
       { lessonKey: "u4_l1", text: "كم عدد الطبقات في نموذج OSI؟", options: ["5 طبقات", "6 طبقات", "7 طبقات", "8 طبقات"], correctIndex: 2 },
       { lessonKey: "u4_l1", text: "أيّ من الآتي يُعدّ من الطبقات العليا في نموذج OSI؟", options: ["الفيزيائية", "الجلسة", "الشبكة", "وصل البيانات"], correctIndex: 1 },
       { lessonKey: "u4_l1", text: "ما نوع العنونة المستخدمة في طبقة النقل في نموذج OSI؟", options: ["عنونة الشبكة (IP Addressing)", "عنونة المنافذ (Port Addressing)", "العنونة الفيزيائية (MAC Addressing)", "عنونة المجال (DNS Addressing)"], correctIndex: 1 },
@@ -503,590 +434,515 @@
       { lessonKey: "u4_l1", text: "البروتوكول المسؤول عن تهيئة المضيف هو:", options: ["TFTP", "Telnet", "BOOTP", "DNS"], correctIndex: 2 },
       { lessonKey: "u4_l1", text: "بروتوكول دعم الشبكة ونظام اسم المجال هو:", options: ["SNMP", "SMTP", "FTP", "DNS"], correctIndex: 3 },
       { lessonKey: "u4_l1", text: "أيّ من البروتوكولات الآتية لا ينتمي إلى بروتوكولات طبقة التطبيقات؟", options: ["Telnet", "BOOTP", "PPTP", "TFTP"], correctIndex: 2 }
-    ].map((item, idx) => {
-      const meta = LESSON_MAP[item.lessonKey];
-      return {
-        id: `seed_${idx + 1}`,
-        lessonKey: item.lessonKey,
-        unit: meta.unit,
-        lesson: meta.lesson,
-        text: item.text,
-        options: item.options,
-        correctIndex: item.correctIndex,
-        createdAt: idx + 1
-      };
-    });
+    ].map((item, idx) => ({
+      id: `q_${idx + 1}`,
+      lessonKey: item.lessonKey,
+      text: item.text,
+      options: item.options,
+      correctIndex: Number(item.correctIndex),
+      order: idx + 1,
+      createdAt: 1700000000000 + idx
+    }));
 
-    // ==================== APP STATE ====================
-    const ARABIC_LETTERS = ["أ", "ب", "ج", "د"];
-    const TEACHER_PASSWORD = "ayman2026";
-    let questions = [...INITIAL_QUESTIONS];
-    // Default view MUST be Unit 1, Lesson 1
-    let activeFilter = "u1_l1";
-    let teacherAuthenticated = false;
-    let studentAnswers = {}; // { questionId: chosenIndex }
+    // ==================== STATE ====================
+    let db = null;
+    let questionsColRef = null;
+    let useFirestore = false;
+    let questions = INITIAL_QUESTIONS.map((q) => ({ ...q }));
+    let userAnswers = loadUserAnswers();
+    let activeFilter = "ALL";
+    let teacherLessonFilter = "ALL";
+    let teacherSearch = "";
+    let isTeacherLoggedIn = localStorage.getItem(STORAGE_KEY_AUTH) === "1";
     let pendingDeleteId = null;
 
-    // Firebase variables
-    let db = null;
-    let auth = null;
-    let useFirestore = false;
-   
+    function loadUserAnswers() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_ANSWERS);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    }
+    function saveUserAnswers() {
+      localStorage.setItem(STORAGE_KEY_ANSWERS, JSON.stringify(userAnswers));
+    }
 
-    // ==================== DOM HELPERS ====================
-    const $ = (id) => document.getElementById(id);
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      const color = type === "success" ? "bg-emerald-600" : type === "error" ? "bg-rose-600" : "bg-slate-800";
+      el.className = `${color} text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg fade-in`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function setSyncBadge(online, text) {
+      const badge = document.getElementById("syncStatusBadge");
+      if (!badge) return;
+      if (online) {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200";
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>${text}`;
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200";
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>${text}`;
+      }
+    }
 
     function escapeHtml(str) {
-      return String(str)
+      return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    // Wrap English technical terms, SQL commands, file extensions, and protocols in LTR badges
     function formatRichText(text) {
       const safe = escapeHtml(text);
-      if (/^(SELECT|UPDATE|DELETE|INSERT|DROP|ALTER|CREATE)\s/i.test(text.trim())) {
-        return `<span dir="ltr" class="ltr-badge">${safe}</span>`;
-      }
-      return safe.replace(
-        /\b(apk|ipa|xap|accdb|mdb|sql|xlsx|exe|SELECT|DELETE|UPDATE|INSERT INTO|INSERT|CREATE TABLE|ALTER TABLE|DROP TABLE|DROP|GRANT|REVOKE|DDL|DML|DCL|WHERE|ORDER BY|VALUES|INTO|AND|OR|LIKE|NOT|SUM|AVG|COUNT|MAX|Telnet|FTP|TFTP|SMTP|SNMP|BOOTP|DNS|PPTP|L2TP|RPC|ASP|NDR|XDR|LLP|EBCDIC|ASCII|midi|mpeg|gif|jpeg|tiff|pict|half-duplex 10m|half-duplex|full-duplex|speed &amp; duplex|properties|local area connection|networking|configure|advanced|segment|Port Addressing|IP Addressing|MAC Addressing|DNS Addressing|SQL|HTML5?|CSS|XML|JavaScript|Java|C\+\+|C#\.NET|VB\.NET|Objective C|Swift|iOS|iTunes|True Tone|App Store|Aurasma|Wi-Fi Direct|USB|OSI|Oracle|Access|MySQL|SQL Server|Short Text|Long Text|Integer|Long Integer|Single|Double|Byte|Currency|AutoNumber|Date\/Time|Yes\/No|Attachment|Lookup Wizard|Junction Table|Relationships|Entity|Attribute|Relationship|Foreign Key|Composite Key|Project|Employee|Customer|MP3|IP|MAC)\b/gi,
-        '<span dir="ltr" class="ltr-badge">$1</span>'
-      );
-    }
-
-    function showToast(message, type = "success") {
-      const toast = document.createElement("div");
-      const cls = type === "error" ? "bg-rose-600 text-white" : "bg-indigo-700 text-white";
-      toast.className = `${cls} px-4 py-3 rounded-xl shadow-lg text-sm font-bold flex items-center gap-2 pointer-events-auto fade-in`;
-      toast.textContent = message;
-      $("toastContainer").appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = "0";
-        toast.style.transition = "opacity 0.3s ease";
-        setTimeout(() => toast.remove(), 300);
-      }, 3000);
-    }
-
-    function setSyncBadge(online, label) {
-      const badge = $("syncStatusBadge");
-      if (online) {
-        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200";
-        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>${label}`;
-      } else {
-        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200";
-        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>${label}`;
-      }
-    }
-
-    // ==================== FIREBASE INIT (WITH SEAMLESS FALLBACK) ====================
-    // ==================== FIREBASE COMPAT CONFIG (tawjihiscience) ====================
-    const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyDGgfDlA6sTsAxoYIYQ0ilL2OLG6K2a0kE",
-      authDomain: "tawjihiscience.firebaseapp.com",
-      projectId: "tawjihiscience",
-      storageBucket: "tawjihiscience.firebasestorage.app",
-      messagingSenderId: "110631928066",
-      appId: "1:110631928066:web:00ce79d967d61e6c89821b"
-    };
-
-    let questionsColRef = null;
-    let seededOnce = false;
-
-    async function seedQuestionsIfEmpty() {
-      if (seededOnce || !db || !questionsColRef || typeof INITIAL_QUESTIONS === "undefined" || !Array.isArray(INITIAL_QUESTIONS) || !INITIAL_QUESTIONS.length) {
-        return;
-      }
-      seededOnce = true;
-
-      try {
-        const snap = await questionsColRef.limit(1).get();
-        if (!snap.empty) return;
-
-        setSyncBadge(true, "جاري تهيئة البنك...");
-        const chunkSize = 400;
-        for (let i = 0; i < INITIAL_QUESTIONS.length; i += chunkSize) {
-          const batch = db.batch();
-          const slice = INITIAL_QUESTIONS.slice(i, i + chunkSize);
-          slice.forEach((q, offset) => {
-            const num = i + offset + 1;
-            const docId = "q_" + String(num).padStart(3, "0");
-            const meta = (typeof LESSON_MAP !== "undefined" && LESSON_MAP[q.lessonKey]) || {};
-            batch.set(
-              questionsColRef.doc(docId),
-              {
-                ...q,
-                unit: q.unit || meta.unit || "",
-                lesson: q.lesson || meta.lesson || "",
-                createdAt: q.createdAt || (Date.now() + num)
-              },
-              { merge: true }
-            );
-          });
-          await batch.commit();
+      return safe.replace(/\b([A-Za-z][A-Za-z0-9._#\-/]*(?:\s+[A-Za-z0-9._#\-/]+){0,3})\b/g, (m) => {
+        if (["HTML", "SQL", "CSS", "XML", "Java", "iOS", "OSI", "USB", "App", "Store", "Wi", "Fi", "Direct", "True", "Tone", "Access", "Oracle", "MySQL", "Server", "Short", "Text", "Long", "Integer", "Single", "Double", "Byte", "Currency", "AutoNumber", "Lookup", "Wizard", "Foreign", "Key", "Entity", "Attribute", "Relationship", "Junction", "Table", "DCL", "DDL", "DML", "WHERE", "SELECT", "CREATE", "INSERT", "GRANT", "ALTER", "DROP", "REVOKE", "UPDATE", "DELETE", "ORDER", "BY", "LIKE", "COUNT", "VALUES", "INTO", "AND", "OR", "NOT", "Project", "Customer", "Employee", "ASCII", "EBCDIC", "MIDI", "MPEG", "GIF", "JPEG", "PICT", "TIFF", "PPTP", "L2TP", "RPC", "NDR", "XDR", "LLP", "Telnet", "FTP", "TFTP", "SMTP", "SNMP", "BOOTP", "DNS"].some((k) => m.includes(k))) {
+          return `<span class="ltr-badge">${m}</span>`;
         }
-      } catch (err) {
-        console.error("Seed error:", err);
+        return m;
+      });
+    }
+
+    // ==================== FIREBASE INIT (SAFE & NON-BLOCKING) ====================
+    async function seedQuestionsIfEmpty() {
+      if (!questionsColRef) return;
+      const snap = await questionsColRef.limit(1).get();
+      if (!snap.empty) return;
+
+      const chunkSize = 400;
+      for (let i = 0; i < INITIAL_QUESTIONS.length; i += chunkSize) {
+        const batch = db.batch();
+        INITIAL_QUESTIONS.slice(i, i + chunkSize).forEach((q) => {
+          const ref = questionsColRef.doc(q.id);
+          batch.set(ref, {
+            lessonKey: q.lessonKey,
+            text: q.text,
+            options: q.options,
+            correctIndex: q.correctIndex,
+            order: q.order,
+            createdAt: q.createdAt
+          });
+        });
+        await batch.commit();
       }
     }
 
     async function initFirebase() {
+      const hasRealConfig = FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith("YOUR_");
+      if (!hasRealConfig || typeof firebase === "undefined") {
+        useFirestore = false;
+        setSyncBadge(false, `وضع محلي (${questions.length} سؤال)`);
+        renderAll();
+        return;
+      }
+
       try {
-        if (typeof firebase === "undefined") {
-          throw new Error("Firebase Compat SDK not loaded");
-        }
         if (!firebase.apps.length) {
           firebase.initializeApp(FIREBASE_CONFIG);
         }
-
         db = firebase.firestore();
         questionsColRef = db.collection("questions");
-        useFirestore = true;
-        setSyncBadge(true, "جاري الاتصال...");
+        setSyncBadge(false, "جاري الاتصال بـ Firestore...");
 
         await seedQuestionsIfEmpty();
 
         questionsColRef.onSnapshot(
           (snapshot) => {
             if (snapshot.empty) {
-              seedQuestionsIfEmpty();
+              questions = INITIAL_QUESTIONS.map((q) => ({ ...q }));
+              useFirestore = true;
+              setSyncBadge(true, `مباشر أونلاين (${questions.length})`);
+              renderAll();
               return;
             }
             const loaded = [];
             snapshot.forEach((docSnap) => {
-              
-               loaded.push({ ...docSnap.data(), id: docSnap.id });
-              
+              const data = docSnap.data() || {};
+              loaded.push({
+                ...data,
+                id: docSnap.id,
+                order: Number(data.order) || 999999,
+                createdAt: Number(data.createdAt) || 0,
+                correctIndex: Number(data.correctIndex) || 0,
+                options: Array.isArray(data.options) ? data.options : ["", "", "", ""]
+              });
             });
-            loaded.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            loaded.sort((a, b) => (a.order - b.order) || (a.createdAt - b.createdAt));
             questions = loaded;
             useFirestore = true;
             setSyncBadge(true, `مباشر أونلاين (${questions.length})`);
             renderAll();
           },
           (err) => {
-            console.error("Firestore onSnapshot error:", err);
+            console.warn("Firestore onSnapshot fallback:", err);
             useFirestore = false;
             setSyncBadge(false, "وضع محلي احتياطي");
             renderAll();
           }
         );
       } catch (err) {
-        console.warn("Running in local mode:", err);
+        console.warn("Firestore init fallback:", err);
         useFirestore = false;
         setSyncBadge(false, "وضع محلي احتياطي");
         renderAll();
       }
     }
-    
 
     // ==================== STUDENT RENDERING ====================
     function getFilteredStudentQuestions() {
-      const search = $("studentSearchInput").value.trim().toLowerCase();
+      const search = (document.getElementById("studentSearchInput").value || "").trim().toLowerCase();
       return questions.filter((q) => {
         const matchLesson = activeFilter === "ALL" || q.lessonKey === activeFilter;
-        const matchSearch =
-          !search ||
-          q.text.toLowerCase().includes(search) ||
-          q.unit.toLowerCase().includes(search) ||
-          q.lesson.toLowerCase().includes(search) ||
-          (q.options || []).some((o) => String(o).toLowerCase().includes(search));
+        const hay = `${q.text} ${(q.options || []).join(" ")}`.toLowerCase();
+        const matchSearch = !search || hay.includes(search);
         return matchLesson && matchSearch;
       });
     }
 
-    function updateScoreAndProgress() {
-      const displayed = getFilteredStudentQuestions();
-      let correct = 0;
-      let wrong = 0;
-      let answeredDisplayed = 0;
+    function renderFilterPills() {
+      const container = document.getElementById("studentFilterPills");
+      const allBtn = `<button type="button" data-filter="ALL" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition ${
+        activeFilter === "ALL" ? "bg-indigo-600 text-white border-indigo-600" : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+      }">الكل (${questions.length})</button>`;
 
-      displayed.forEach((q) => {
-        const chosen = studentAnswers[q.id];
-        if (chosen !== undefined) {
-          answeredDisplayed++;
-          if (chosen === q.correctIndex) correct++;
-          else wrong++;
-        }
-      });
-
-      $("scoreCorrect").textContent = correct;
-      $("scoreWrong").textContent = wrong;
-      $("scoreTotal").textContent = answeredDisplayed;
-
-      const pct = displayed.length > 0 ? Math.round((answeredDisplayed / displayed.length) * 100) : 0;
-      $("progressPercent").textContent = `${pct}%`;
-      $("progressBarFill").style.width = `${pct}%`;
-      $("progressLabel").textContent = activeFilter === "ALL"
-        ? "نسبة التقدّم في جميع الأسئلة"
-        : `نسبة التقدّم في ${LESSON_MAP[activeFilter]?.shortLabel || "الدرس"}`;
-    }
-
-    function renderStudentPills() {
-      const container = $("studentFilterPills");
-      const pills = [
-        ...LESSONS.map((l) => ({
-          key: l.key,
-          label: `${l.shortLabel} (${questions.filter((q) => q.lessonKey === l.key).length})`
-        })),
-        { key: "ALL", label: `عرض الكل (${questions.length})` }
-      ];
-
-      container.innerHTML = pills.map((p) => {
-        const active = activeFilter === p.key;
-        const cls = active
-          ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
-          : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-indigo-50 hover:border-indigo-300";
-        return `<button type="button" data-filter="${p.key}" class="filter-pill px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-bold transition ${cls}">${escapeHtml(p.label)}</button>`;
+      const lessonBtns = LESSONS.map((l) => {
+        const count = questions.filter((q) => q.lessonKey === l.key).length;
+        const active = activeFilter === l.key;
+        return `<button type="button" data-filter="${l.key}" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${
+          active ? "bg-indigo-600 text-white border-indigo-600" : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+        }">${l.shortLabel} (${count})</button>`;
       }).join("");
 
-      container.querySelectorAll(".filter-pill").forEach((btn) => {
+      container.innerHTML = allBtn + lessonBtns;
+      container.querySelectorAll("button[data-filter]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          activeFilter = btn.getAttribute("data-filter");
-          renderStudentPills();
-          renderStudentQuestions();
-          updateScoreAndProgress();
+          activeFilter = btn.dataset.filter;
+          renderStudentView();
         });
       });
     }
 
-    function renderStudentQuestions() {
-      const list = $("studentQuestionsList");
+    function renderStudentView() {
+      renderFilterPills();
       const filtered = getFilteredStudentQuestions();
-      $("studentCountBadge").textContent = filtered.length;
+      const list = document.getElementById("studentQuestionsList");
+      const empty = document.getElementById("studentEmptyState");
+      document.getElementById("studentCountBadge").textContent = filtered.length;
 
-      if (filtered.length === 0) {
+      if (!filtered.length) {
         list.innerHTML = "";
-        $("studentEmptyState").classList.remove("hidden");
-        return;
-      }
-      $("studentEmptyState").classList.add("hidden");
+        empty.classList.remove("hidden");
+      } else {
+        empty.classList.add("hidden");
+        const letters = ["أ", "ب", "ج", "د"];
+        list.innerHTML = filtered.map((q, idx) => {
+          const chosen = userAnswers[q.id];
+          const answered = chosen !== undefined;
+          const meta = LESSON_MAP[q.lessonKey] || { shortLabel: q.lessonKey };
 
-      list.innerHTML = filtered.map((q, idx) => {
-        const chosen = studentAnswers[q.id];
-        const answered = chosen !== undefined;
-
-        const optionsHtml = (q.options || []).map((opt, optIdx) => {
-          let cls = "border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
-          let badgeCls = "bg-white border-slate-300 text-slate-700";
-
-          if (answered) {
-            if (optIdx === q.correctIndex) {
-              cls = "border-emerald-500 bg-emerald-50 text-emerald-900 ring-1 ring-emerald-500";
-              badgeCls = "bg-emerald-600 border-emerald-600 text-white";
-            } else if (optIdx === chosen) {
-              cls = "border-rose-500 bg-rose-50 text-rose-900 ring-1 ring-rose-500";
-              badgeCls = "bg-rose-600 border-rose-600 text-white";
-            } else {
-              cls = "border-slate-200 bg-slate-50 text-slate-400 opacity-75";
+          const optsHtml = (q.options || []).map((opt, i) => {
+            let cls = "bg-slate-50 border-slate-200 text-slate-800 hover:bg-indigo-50/70 hover:border-indigo-300";
+            if (answered) {
+              if (i === q.correctIndex) {
+                cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold";
+              } else if (i === chosen) {
+                cls = "bg-rose-50 border-rose-500 text-rose-900 font-bold";
+              } else {
+                cls = "bg-slate-50 border-slate-200 text-slate-400";
+              }
             }
+            return `
+              <button type="button" data-qid="${q.id}" data-opt="${i}"
+                class="option-btn w-full text-right px-4 py-3 rounded-xl border text-sm transition flex items-center gap-3 ${cls}">
+                <span class="w-7 h-7 rounded-lg bg-white border border-current/20 flex items-center justify-center text-xs font-extrabold shrink-0">${letters[i] || i + 1}</span>
+                <span class="flex-1">${formatRichText(opt)}</span>
+              </button>
+            `;
+          }).join("");
+
+          let feedbackHtml = "";
+          if (answered) {
+            const isCorrect = chosen === q.correctIndex;
+            feedbackHtml = isCorrect
+              ? `<div class="mt-3 text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2">إجابة صحيحة! أحسنت.</div>`
+              : `<div class="mt-3 text-xs font-extrabold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2">إجابة خاطئة. الصحيح هو: (${letters[q.correctIndex]}) ${escapeHtml(q.options[q.correctIndex] || "")}</div>`;
           }
 
-          return 
-            <button type="button" data-qid="${escapeHtml(q.id)}" data-opt="${optIdx}"
-              class="student-opt-btn w-full text-right p-3.5 rounded-xl border transition flex items-start gap-3 ${cls}">
-              <span class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${badgeCls}">
-                ${ARABIC_LETTERS[optIdx] || optIdx + 1}
-              </span>
-            <span dir="auto" class="text-sm sm:text-[15px] font-semibold leading-relaxed flex-1 min-w-0 break-words" style="unicode-bidi: isolate;">${formatRichText(opt)}</span>
-            </button>
+          return `
+            <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm fade-in">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full">سؤال ${idx + 1}</span>
+                <span class="text-xs font-semibold text-slate-500">${escapeHtml(meta.shortLabel)}</span>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-900 leading-relaxed mb-4">${formatRichText(q.text)}</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optsHtml}</div>
+              ${feedbackHtml}
+            </article>
           `;
         }).join("");
 
-        return `
-          <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition fade-in">
-            <div class="flex flex-wrap items-center gap-2 mb-3">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-white text-xs font-extrabold">سؤال ${idx + 1}</span>
-              <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold">${escapeHtml(q.unit)}</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold">${escapeHtml(q.lesson)}</span>
-            </div>
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-4">
-              ${formatRichText(q.text)}
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-              ${optionsHtml}
-            </div>
-            ${answered ? `
-              <div class="mt-3.5 text-xs sm:text-sm font-bold ${chosen === q.correctIndex ? 'text-emerald-700' : 'text-rose-700'}">
-                ${chosen === q.correctIndex ? 'إجابة صحيحة! أحسنت.' : `إجابة غير صحيحة — الإجابة الصحيحة هي الخيار (${ARABIC_LETTERS[q.correctIndex]}).`}
-              </div>
-            ` : ''}
-          </article>
-        `;
-      }).join("");
-
-      list.querySelectorAll(".student-opt-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const qid = btn.getAttribute("data-qid");
-          const optIdx = Number(btn.getAttribute("data-opt"));
-          studentAnswers[qid] = optIdx;
-          renderStudentQuestions();
-          updateScoreAndProgress();
+        list.querySelectorAll(".option-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qid = btn.dataset.qid;
+            const opt = Number(btn.dataset.opt);
+            userAnswers[qid] = opt;
+            saveUserAnswers();
+            renderStudentView();
+          });
         });
+      }
+
+      let correct = 0, wrong = 0, total = 0;
+      questions.forEach((q) => {
+        if (userAnswers[q.id] !== undefined) {
+          total++;
+          if (userAnswers[q.id] === q.correctIndex) correct++;
+          else wrong++;
+        }
       });
+      document.getElementById("scoreCorrect").textContent = correct;
+      document.getElementById("scoreWrong").textContent = wrong;
+      document.getElementById("scoreTotal").textContent = total;
+
+      const filteredAnswered = filtered.filter((q) => userAnswers[q.id] !== undefined).length;
+      const pct = filtered.length ? Math.round((filteredAnswered / filtered.length) * 100) : 0;
+      document.getElementById("progressPercent").textContent = `${pct}%`;
+      document.getElementById("progressBarFill").style.width = `${pct}%`;
     }
 
-    // ==================== TEACHER RENDERING ====================
-    function renderTeacherDashboard() {
-      const statsHtml = [
-        `<div class="bg-white rounded-2xl p-4 border border-indigo-200 shadow-sm">
-          <div class="text-xs font-bold text-indigo-600">إجمالي الأسئلة</div>
-          <div class="text-3xl font-extrabold text-indigo-700 mt-1">${questions.length}</div>
-        </div>`,
-        ...LESSONS.map((l) => {
-          const cnt = questions.filter((q) => q.lessonKey === l.key).length;
-          return `<div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-            <div class="text-xs font-bold text-slate-500 truncate">${escapeHtml(l.shortLabel)}</div>
-            <div class="text-2xl font-extrabold text-slate-800 mt-1">${cnt}</div>
-          </div>`;
-        })
-      ].join("");
-      $("teacherStatsBar").innerHTML = statsHtml;
+    // ==================== TEACHER RENDERING & CRUD ====================
+    function populateTeacherFilterOptions() {
+      const sel = document.getElementById("teacherLessonFilter");
+      const current = sel.value;
+      sel.innerHTML = `<option value="ALL">جميع الوحدات والدروس (${questions.length})</option>` +
+        LESSONS.map((l) => {
+          const c = questions.filter((q) => q.lessonKey === l.key).length;
+          return `<option value="${l.key}">${l.shortLabel} (${c})</option>`;
+        }).join("");
+      sel.value = current || "ALL";
+    }
 
-      const filterSelect = $("teacherLessonFilter");
-      const currentVal = filterSelect.value || "ALL";
-      filterSelect.innerHTML = `<option value="ALL">جميع الوحدات والدروس</option>` +
-        LESSONS.map((l) => `<option value="${l.key}">${escapeHtml(l.shortLabel)}</option>`).join("");
-      filterSelect.value = currentVal;
-
-      const selectedLesson = filterSelect.value;
-      const search = $("teacherSearchInput").value.trim().toLowerCase();
-
-      const filtered = questions.filter((q) => {
-        const matchLesson = selectedLesson === "ALL" || q.lessonKey === selectedLesson;
-        const matchSearch = !search || q.text.toLowerCase().includes(search) || q.lesson.toLowerCase().includes(search);
-        return matchLesson && matchSearch;
-      });
-
-      const tbody = $("teacherQuestionsTable");
-      if (filtered.length === 0) {
-        tbody.innerHTML = "";
-        $("teacherEmptyState").classList.remove("hidden");
+    function renderTeacherView() {
+      const loginCard = document.getElementById("teacherLoginCard");
+      const dash = document.getElementById("teacherDashboard");
+      if (!isTeacherLoggedIn) {
+        loginCard.classList.remove("hidden");
+        dash.classList.add("hidden");
         return;
       }
-      $("teacherEmptyState").classList.add("hidden");
+      loginCard.classList.add("hidden");
+      dash.classList.remove("hidden");
 
-      tbody.innerHTML = filtered.map((q, idx) => `
-        <tr class="hover:bg-slate-50 transition">
-          <td class="px-4 py-3 font-bold text-slate-500">${idx + 1}</td>
-          <td class="px-4 py-3 font-semibold text-slate-900 min-w-[260px]">${formatRichText(q.text)}</td>
-          <td class="px-4 py-3 text-xs text-slate-600 min-w-[200px]">
-            <div class="font-bold text-indigo-700">${escapeHtml(q.unit)}</div>
-            <div>${escapeHtml(q.lesson)}</div>
-          </td>
-          <td class="px-4 py-3 text-xs font-bold text-emerald-700 min-w-[160px]">
-            (${ARABIC_LETTERS[q.correctIndex]}) ${escapeHtml((q.options && q.options[q.correctIndex]) || "")}
-          </td>
+      populateTeacherFilterOptions();
+
+      const statsBar = document.getElementById("teacherStatsBar");
+      const cards = [
+        { label: "إجمالي الأسئلة", val: questions.length },
+        ...LESSONS.map((l) => ({ label: l.shortLabel, val: questions.filter((q) => q.lessonKey === l.key).length }))
+      ];
+      statsBar.innerHTML = cards.map((c) => `
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold text-slate-500 truncate">${escapeHtml(c.label)}</div>
+          <div class="text-2xl font-extrabold text-indigo-700 mt-1">${c.val}</div>
+        </div>
+      `).join("");
+
+      const filtered = questions.filter((q) => {
+        const matchL = teacherLessonFilter === "ALL" || q.lessonKey === teacherLessonFilter;
+        const matchS = !teacherSearch || `${q.text} ${(q.options || []).join(" ")}`.toLowerCase().includes(teacherSearch.toLowerCase());
+        return matchL && matchS;
+      });
+
+      const tbody = document.getElementById("teacherQuestionsTable");
+      const empty = document.getElementById("teacherEmptyState");
+      if (!filtered.length) {
+        tbody.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+      const letters = ["أ", "ب", "ج", "د"];
+      tbody.innerHTML = filtered.map((q, i) => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-3 font-bold text-slate-500">${i + 1}</td>
+          <td class="px-4 py-3 font-semibold text-slate-900 max-w-md">${escapeHtml(q.text)}</td>
+          <td class="px-4 py-3 text-xs font-bold text-indigo-700">${escapeHtml((LESSON_MAP[q.lessonKey] || {}).shortLabel || q.lessonKey)}</td>
+          <td class="px-4 py-3 text-xs font-bold text-emerald-700">(${letters[q.correctIndex] || ""}) ${escapeHtml((q.options || [])[q.correctIndex] || "")}</td>
           <td class="px-4 py-3 text-center whitespace-nowrap">
-            <button type="button" data-edit="${escapeHtml(q.id)}" class="edit-btn px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 font-bold text-xs ml-1">تعديل</button>
-            <button type="button" data-del="${escapeHtml(q.id)}" class="del-btn px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs">حذف</button>
+            <button type="button" data-edit="${q.id}" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold ml-1">تعديل</button>
+            <button type="button" data-del="${q.id}" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-bold">حذف</button>
           </td>
         </tr>
       `).join("");
 
-      tbody.querySelectorAll(".edit-btn").forEach((btn) => {
-        btn.addEventListener("click", () => openEditModal(btn.getAttribute("data-edit")));
+      tbody.querySelectorAll("button[data-edit]").forEach((b) => {
+        b.addEventListener("click", () => openEditModal(b.dataset.edit));
       });
-      tbody.querySelectorAll(".del-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          pendingDeleteId = btn.getAttribute("data-del");
-          $("deleteModal").classList.remove("hidden");
+      tbody.querySelectorAll("button[data-del]").forEach((b) => {
+        b.addEventListener("click", () => {
+          pendingDeleteId = b.dataset.del;
+          document.getElementById("deleteModal").classList.remove("hidden");
         });
       });
     }
 
-    function renderAll() {
-      renderStudentPills();
-      renderStudentQuestions();
-      updateScoreAndProgress();
-      if (teacherAuthenticated) renderTeacherDashboard();
-    }
-
-    // ==================== MODALS & CRUD ====================
     function openAddModal() {
-      $("modalTitle").textContent = "إضافة سؤال جديد";
-      $("editQuestionId").value = "";
-      $("questionForm").reset();
-      $("formLessonKey").value = activeFilter !== "ALL" ? activeFilter : "u1_l1";
-      $("questionModal").classList.remove("hidden");
+      document.getElementById("modalTitle").textContent = "إضافة سؤال جديد";
+      document.getElementById("editQuestionId").value = "";
+      document.getElementById("questionForm").reset();
+      document.getElementById("questionModal").classList.remove("hidden");
     }
 
     function openEditModal(id) {
       const q = questions.find((item) => item.id === id);
       if (!q) return;
-      $("modalTitle").textContent = "تعديل السؤال";
-      $("editQuestionId").value = q.id;
-      $("formLessonKey").value = q.lessonKey || "u1_l1";
-      $("formText").value = q.text;
-      $("formOpt0").value = q.options[0] || "";
-      $("formOpt1").value = q.options[1] || "";
-      $("formOpt2").value = q.options[2] || "";
-      $("formOpt3").value = q.options[3] || "";
-      $("formCorrectIndex").value = String(q.correctIndex);
-      $("questionModal").classList.remove("hidden");
+      document.getElementById("modalTitle").textContent = "تعديل السؤال";
+      document.getElementById("editQuestionId").value = q.id;
+      document.getElementById("formLessonKey").value = q.lessonKey;
+      document.getElementById("formText").value = q.text;
+      document.getElementById("formOpt0").value = q.options[0] || "";
+      document.getElementById("formOpt1").value = q.options[1] || "";
+      document.getElementById("formOpt2").value = q.options[2] || "";
+      document.getElementById("formOpt3").value = q.options[3] || "";
+      document.getElementById("formCorrectIndex").value = String(q.correctIndex ?? 0);
+      document.getElementById("questionModal").classList.remove("hidden");
     }
 
-    function closeQuestionModal() {
-      $("questionModal").classList.add("hidden");
+    function renderAll() {
+      renderStudentView();
+      renderTeacherView();
     }
 
-    // ==================== EVENT LISTENERS ====================
-    $("tabStudentBtn").addEventListener("click", () => {
-      $("studentView").classList.remove("hidden");
-      $("teacherView").classList.add("hidden");
-      $("tabStudentBtn").className = "flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-bold transition-all bg-white text-indigo-700 shadow-sm";
-      $("tabTeacherBtn").className = "flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-bold transition-all text-slate-600 hover:text-slate-900";
+    // ==================== EVENTS ====================
+    document.getElementById("tabStudentBtn").addEventListener("click", () => {
+      document.getElementById("studentView").classList.remove("hidden");
+      document.getElementById("teacherView").classList.add("hidden");
+      document.getElementById("tabStudentBtn").className = "flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-bold transition-all bg-white text-indigo-700 shadow-sm";
+      document.getElementById("tabTeacherBtn").className = "flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-bold transition-all text-slate-600 hover:text-slate-900";
+    });
+    document.getElementById("tabTeacherBtn").addEventListener("click", () => {
+      document.getElementById("teacherView").classList.remove("hidden");
+      document.getElementById("studentView").classList.add("hidden");
+      document.getElementById("tabTeacherBtn").className = "flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-bold transition-all bg-white text-indigo-700 shadow-sm";
+      document.getElementById("tabStudentBtn").className = "flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-bold transition-all text-slate-600 hover:text-slate-900";
+      renderTeacherView();
     });
 
-    $("tabTeacherBtn").addEventListener("click", () => {
-      $("studentView").classList.add("hidden");
-      $("teacherView").classList.remove("hidden");
-      $("tabTeacherBtn").className = "flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-bold transition-all bg-white text-indigo-700 shadow-sm";
-      $("tabStudentBtn").className = "flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-bold transition-all text-slate-600 hover:text-slate-900";
-      if (teacherAuthenticated) renderTeacherDashboard();
+    document.getElementById("studentSearchInput").addEventListener("input", renderStudentView);
+    document.getElementById("resetQuizBtn").addEventListener("click", () => {
+      userAnswers = {};
+      saveUserAnswers();
+      renderStudentView();
+      showToast("تمت إعادة تعيين الإجابات", "info");
     });
 
-    $("studentSearchInput").addEventListener("input", () => {
-      renderStudentQuestions();
-      updateScoreAndProgress();
-    });
-
-    $("resetQuizBtn").addEventListener("click", () => {
-      studentAnswers = {};
-      renderStudentQuestions();
-      updateScoreAndProgress();
-      showToast("تمت إعادة ضبط الإجابات والنتيجة بنجاح");
-    });
-
-    // Teacher Auth
-    $("teacherLoginForm").addEventListener("submit", (e) => {
+    document.getElementById("teacherLoginForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      if ($("teacherPasswordInput").value === TEACHER_PASSWORD) {
-        teacherAuthenticated = true;
-        $("teacherLoginError").classList.add("hidden");
-        $("teacherLoginCard").classList.add("hidden");
-        $("teacherDashboard").classList.remove("hidden");
-        $("teacherPasswordInput").value = "";
-        renderTeacherDashboard();
-        showToast("تم تسجيل الدخول إلى لوحة المعلم");
+      const pass = document.getElementById("teacherPasswordInput").value;
+      if (pass === TEACHER_PASSWORD) {
+        isTeacherLoggedIn = true;
+        localStorage.setItem(STORAGE_KEY_AUTH, "1");
+        document.getElementById("teacherLoginError").classList.add("hidden");
+        renderTeacherView();
       } else {
-        $("teacherLoginError").classList.remove("hidden");
+        document.getElementById("teacherLoginError").classList.remove("hidden");
       }
     });
-
-    $("teacherLogoutBtn").addEventListener("click", () => {
-      teacherAuthenticated = false;
-      $("teacherDashboard").classList.add("hidden");
-      $("teacherLoginCard").classList.remove("hidden");
-      showToast("تم تسجيل الخروج بنجاح");
+    document.getElementById("teacherLogoutBtn").addEventListener("click", () => {
+      isTeacherLoggedIn = false;
+      localStorage.removeItem(STORAGE_KEY_AUTH);
+      renderTeacherView();
     });
 
-    $("teacherLessonFilter").addEventListener("change", renderTeacherDashboard);
-    $("teacherSearchInput").addEventListener("input", renderTeacherDashboard);
+    document.getElementById("openAddModalBtn").addEventListener("click", openAddModal);
+    document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("questionModal").classList.add("hidden"));
+    document.getElementById("cancelModalBtn").addEventListener("click", () => document.getElementById("questionModal").classList.add("hidden"));
+    document.getElementById("teacherLessonFilter").addEventListener("change", (e) => { teacherLessonFilter = e.target.value; renderTeacherView(); });
+    document.getElementById("teacherSearchInput").addEventListener("input", (e) => { teacherSearch = e.target.value; renderTeacherView(); });
 
-    // Modal handlers
-    $("openAddModalBtn").addEventListener("click", openAddModal);
-    $("closeModalBtn").addEventListener("click", closeQuestionModal);
-    $("cancelModalBtn").addEventListener("click", closeQuestionModal);
-
-    // Add / Edit Submit
- // ==================== SAVE (ADD / EDIT) ====================
-    $("questionForm").addEventListener("submit", async (e) => {
+    document.getElementById("questionForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const id = $("editQuestionId").value.trim();
-      const lessonKey = $("formLessonKey").value;
-      const meta = (typeof LESSON_MAP !== "undefined" && LESSON_MAP[lessonKey]) || { unit: "", lesson: "" };
-      const existing = id ? questions.find((q) => q.id === id) : null;
-
+      const editId = document.getElementById("editQuestionId").value;
       const payload = {
-        lessonKey,
-        unit: meta.unit,
-        lesson: meta.lesson,
-        text: $("formText").value.trim(),
+        lessonKey: document.getElementById("formLessonKey").value,
+        text: document.getElementById("formText").value.trim(),
         options: [
-          $("formOpt0").value.trim(),
-          $("formOpt1").value.trim(),
-          $("formOpt2").value.trim(),
-          $("formOpt3").value.trim()
+          document.getElementById("formOpt0").value.trim(),
+          document.getElementById("formOpt1").value.trim(),
+          document.getElementById("formOpt2").value.trim(),
+          document.getElementById("formOpt3").value.trim()
         ],
-        correctIndex: Number($("formCorrectIndex").value),
-        createdAt: (existing && existing.createdAt) || Date.now()
+        correctIndex: Number(document.getElementById("formCorrectIndex").value)
       };
 
       try {
-        if (useFirestore && questionsColRef) {
-          if (id && !id.startsWith("local_")) {
-            await questionsColRef.doc(id).set(payload, { merge: true });
+        if (editId) {
+          const existing = questions.find((q) => q.id === editId) || {};
+          const updated = { ...existing, ...payload };
+          if (useFirestore && questionsColRef) {
+            await questionsColRef.doc(editId).set(payload, { merge: true });
           } else {
-            await questionsColRef.add(payload);
+            questions = questions.map((q) => (q.id === editId ? updated : q));
           }
-          showToast("تم حفظ التغيير ومزامنته أونلاين بنجاح");
+          showToast("تم تحديث السؤال", "success");
         } else {
-          if (id) {
-            const idx = questions.findIndex((q) => q.id === id);
-            if (idx !== -1) questions[idx] = { ...questions[idx], ...payload };
+          const newId = `q_${Date.now()}`;
+          const newDoc = { ...payload, order: questions.length + 1, createdAt: Date.now() };
+          if (useFirestore && questionsColRef) {
+            await questionsColRef.doc(newId).set(newDoc);
           } else {
-            questions.push({ id: `local_${Date.now()}`, ...payload });
+            questions.push({ id: newId, ...newDoc });
           }
-          renderAll();
-          showToast("تم حفظ السؤال بنجاح (وضع محلي)");
+          showToast("تمت إضافة السؤال", "success");
         }
-        closeQuestionModal();
+        document.getElementById("questionModal").classList.add("hidden");
+        if (!useFirestore) renderAll();
       } catch (err) {
-        console.error("Save error:", err);
-        showToast("حدث خطأ أثناء الحفظ.", "error");
+        console.error(err);
+        showToast("تعذّر حفظ السؤال", "error");
       }
     });
 
-    // ==================== DELETE ====================
-    $("confirmDeleteBtn").addEventListener("click", async () => {
+    document.getElementById("cancelDeleteBtn").addEventListener("click", () => {
+      pendingDeleteId = null;
+      document.getElementById("deleteModal").classList.add("hidden");
+    });
+    document.getElementById("confirmDeleteBtn").addEventListener("click", async () => {
       if (!pendingDeleteId) return;
       const id = pendingDeleteId;
       pendingDeleteId = null;
-      $("deleteModal").classList.add("hidden");
-
+      document.getElementById("deleteModal").classList.add("hidden");
       try {
-        if (useFirestore && questionsColRef && !id.startsWith("local_")) {
+        if (useFirestore && questionsColRef) {
           await questionsColRef.doc(id).delete();
-          delete studentAnswers[id];
-          showToast("تم حذف السؤال ومزامنة القاعدة أونلاين");
         } else {
           questions = questions.filter((q) => q.id !== id);
-          delete studentAnswers[id];
-          renderAll();
-          showToast("تم حذف السؤال بنجاح (وضع محلي)");
         }
+        showToast("تم حذف السؤال", "success");
+        if (!useFirestore) renderAll();
       } catch (err) {
-        console.error("Delete error:", err);
-        showToast("حدث خطأ أثناء الحذف.", "error");
+        console.error(err);
+        showToast("تعذّر حذف السؤال", "error");
       }
     });
 
-    // Delete handlers
-    $("cancelDeleteBtn").addEventListener("click", () => {
-      pendingDeleteId = null;
-      $("deleteModal").classList.add("hidden");
-    });
-
-    
-
-    // Export JSON
-    $("exportJsonBtn").addEventListener("click", () => {
-      const dataStr = JSON.stringify(questions, null, 2);
-      const blob = new Blob([dataStr], { type: "application/json;charset=utf-8" });
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(questions, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "it_12_question_bank.json";
-      document.body.appendChild(a);
+      a.download = "finalsci_questions.json";
       a.click();
-      a.remove();
       URL.revokeObjectURL(url);
-      showToast("تم تصدير ملف JSON بنجاح");
+      showToast("تم تصدير ملف JSON", "success");
     });
 
-    // Initialize App
+    // Boot
     renderAll();
     initFirebase();
   </script>
