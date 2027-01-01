@@ -656,7 +656,7 @@
             const loaded = [];
             snapshot.forEach((docSnap) => {
               
-               loaded.push({ id: docSnap.id, ...docSnap.data() });
+               loaded.push({ ...docSnap.data(), id: docSnap.id });
               
             });
             loaded.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
