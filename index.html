@@ -655,7 +655,9 @@
             }
             const loaded = [];
             snapshot.forEach((docSnap) => {
-              loaded.push({ id: docSnap.id, ...docSnap.data() });
+              
+               loaded.push({ id: docSnap.id, ...docSnap.data() });
+              
             });
             loaded.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
             questions = loaded;
